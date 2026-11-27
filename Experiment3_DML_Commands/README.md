@@ -47,238 +47,368 @@ SELECT column1, column2 FROM table_name WHERE condition;
 ```
 **Question 1**
 --
-Write a SQL statement to Update the per_unit_price to 25 and total_price accordingly in purchases table where purchase_date is '2022-08-15' and product_id is 12.
+Write a query to find the names of employees that begin with ‘S’ from EmployeeInfo table.
 
+EmpID
+
+EmpFname
+
+EmpLname
+
+Department
+
+Project
+
+Address
+
+DOB
+
+Gender
+
+1
+
+Sanjay
+
+Mehra
+
+HR
+
+P1
+
+Hyderabad(HYD)
+
+01/12/1976
+
+M
+
+2
+
+Ananya
+
+Mishra
+
+Admin
+
+P2
+
+Delhi(DEL)
+
+02/05/19
 
 
 ```sql
-UPDATE purchases
-SET per_unit_price = 25,
-    total_price = quantity * 25
-WHERE purchase_date = '2022-08-15'
-  AND product_id = 12;
+SELECT * FROM EmployeeInfo  WHERE EmpFname LIKE 'S%';
 
 ```
 
 **Output:**
-<img width="1069" height="326" alt="image" src="https://github.com/user-attachments/assets/277a4873-e975-4f8f-8f21-b94dc6c712b6" />
 
+
+<img width="1086" height="204" alt="image" src="https://github.com/user-attachments/assets/1dc68eb6-f24b-448b-82cb-28b7fef18958" />
 
 **Question 2**
 ---
-Write a SQL statement to double the availability of the product with product_id 1.
 
-products table
+Write a query to fetch last 5 rows in EmployeeInfo table.
 
----------------
-product_id
-product_name
-category_id
-availability
+EmpID
+
+EmpFname
+
+EmpLname
+
+Department
+
+Project
+
+Address
+
+DOB
+
+Gender
+
+1
+
+Sanjay
+
+Mehra
+
+HR
+
+P1
+
+Hyderabad(HYD)
+
+01/12/1976
+
+M
+
+2
+
+Ananya
+
+Mishra
+
+Admin
+
+P2
+
+Delhi(DEL)
+
+02/05/1968
+
+F
+
+
 
 ```sql
-UPDATE products 
-SET availability = availability * 2
-WHERE product_id = 1;
+SELECT * FROM EmployeeInfo ORDER BY EmpID DESC LIMIT 5;
 ```
 
 **Output:**
-<img width="998" height="162" alt="image" src="https://github.com/user-attachments/assets/5aefbcdf-b53d-49a5-ba47-d7213e92d076" />
+<img width="1038" height="206" alt="image" src="https://github.com/user-attachments/assets/d38c1fda-38f9-4736-b67b-6fdb8b92ec20" />
 
 
 **Question 3**
 ---
-Write a SQL statement to change the first_name column of employees table with 'John' for those employees whose department_id is 80 and gets a commission_pct below 0.35.
 
-Employees table
+Write a SQL query to determine the status of decimal in the Calculations table as 'Below Average', 'Average', or 'Above Average' based on whether it is below 50, exactly 50, or above 50.
 
----------------
-employee_id
-first_name
-last_name
-email
-phone_number
-hire_date
-job_id
-salary
-commission_pct
-manager_id
-department_id
+cid         name        type        notnull     dflt_value  pk
+----------  ----------  ----------  ----------  ----------  ----------
+0           id          INTEGER     0                       1
+1           value1      REAL        0                       0
+2           value2      REAL        0                       0
+3           base        INTEGER     0                       0
+4           exponent    INTEGER     0                       0
+5           number      REAL        0                       0
+6           decimal     REAL        0                       0
+ 
 
 ```sql
-UPDATE employees
-SET first_name = 'John'
-WHERE department_id = 80 AND commission_pct <= 0.25;
+SELECT 
+    id,
+    decimal,
+    CASE
+        WHEN decimal < 50 THEN 'Below Average'
+        WHEN decimal = 50 THEN 'Average'
+        ELSE 'Above Average'
+    END AS status
+FROM Calculations;    
 ```
 
 **Output:**
+<img width="644" height="321" alt="image" src="https://github.com/user-attachments/assets/4e902eec-d33c-406a-b24c-5caa45513eeb" />
 
-<img width="1054" height="371" alt="image" src="https://github.com/user-attachments/assets/725d8cae-7ad8-446c-a6b4-58ce4f3128b9" />
 
 
 **Question 4**
 ---
-Increase the reorder level by 30% for products from 'Food' category having quantity in stock less than 50% of existing reorder level in the products table
-name               type
---------------  ----------
-product_id         INT
-product_name       VARCHAR(10)
-category           VARCHAR(50)
-cost_price         DECIMAL(10)
-sell_price         DECIMAL(10)
-reorder_lvl        INT
-quantity              INT
-supplier_id           INT
+write a SQL query to find details of all orders with a purchase amount less than 200 or exclude orders with an order date greater than or equal to '2012-02-10' and a customer ID less than 3009. Return ord_no, purch_amt, ord_date, customer_id and salesman_id.
+
+Sample table: orders
+
+ord_no      purch_amt   ord_date    customer_id  salesman_id
+----------  ----------  ----------  -----------  -----------
+70001       150.5       2012-10-05  3005         5002
+70009       270.65      2012-09-10  3001         5005
+70002       65.26       2012-10-05  3002         5001
+
 
 ```sql
-UPDATE products
-SET reorder_lvl = reorder_lvl * 1.3
-WHERE category = 'Food'
-  AND quantity < (reorder_lvl * 0.5);
+SELECT ord_no, purch_amt, ord_date, customer_id, salesman_id
+FROM orders
+WHERE purch_amt < 200
+   OR NOT (ord_date >= '2012-02-10' AND customer_id < 3009);
 ```
 
 **Output:**
-<img width="1051" height="270" alt="image" src="https://github.com/user-attachments/assets/6310d7b9-c0a9-4181-a68d-f9a886cb1ba0" />
+<img width="867" height="303" alt="image" src="https://github.com/user-attachments/assets/2226235b-6bff-4cdf-9746-4b6fd48652d4" />
+
 
 
 **Question 5**
 ---
-Write a SQL query to reduce the reorder level by 30% where cost price is more than 50 and quantity in stock is less than 100 in the products table.
 
-Products Table 
+write a SQL query to identify customers who do not belong to the city of 'New York' or have a grade value that exceeds 100. Return customer_id, cust_name, city, grade, and salesman_id.
 
-name          type       
-----------    ---------- 
-product_id     INT PRIMARY KEY        
-product_name   VARCHAR(10) 
-category       VARCHAR(50) 
-cost_price     DECIMAL(10) 
-sell_price     DECIMAL(10) 
-reorder_lvl    INT        
-quantity       INT        
-supplier_id    INT 
+Sample table: customer
+
+ customer_id |   cust_name    |    city    | grade | salesman_id 
+-------------+----------------+------------+-------+-------------
+        3002 | Nick Rimando   | New York   |   100 |        5001
+        3007 | Brad Davis     | New York   |   200 |        5001
+        3005 | Graham Zusi    | California |   200 |        5002
+
 
 ```sql
-UPDATE products
-SET reorder_lvl = reorder_lvl * 0.70
-WHERE Cost_price > 50 AND quantity < 100;
+SELECT customer_id, cust_name, city, grade, salesman_id
+FROM customer
+WHERE NOT (city = 'New York' OR grade > 100);
 ```
 
 **Output:**
-<img width="1083" height="308" alt="image" src="https://github.com/user-attachments/assets/58048512-054d-4a70-8555-1f1df4b803f6" />
+
+<img width="793" height="263" alt="image" src="https://github.com/user-attachments/assets/dd92e335-ed75-4dc9-8405-f0a106d5825e" />
 
 
 **Question 6**
 ---
-Write a SQL query to Delete customers from 'customer' table where 'GRADE' is less than 2.
+Write a query to find the top 2 products with the highest discount percentage. Return product_id, original_price, discount_percentage, and discounted_price.
 
- 
-Sample table: Customer
+Sample table: Products
 
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
-|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
-| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
-| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
-| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
+product_id | original_price | discount_percentage
+
+-----------------------------------------------------------
+
+"101" "50" "0.1"
+
+"102" "150" "0.15"
+
+"103" "200" "0.2"
+
+"104" "300" "0.25"
 ```sql
-DELETE FROM customer WHERE GRADE  < 2;
+SELECT 
+     product_id,
+     original_price,
+     discount_percentage,
+     original_price * (1 - discount_percentage) AS discounted_price
+FROM 
+    products
+ORDER BY
+    discount_percentage DESC
+LIMIT 2;    
 ```
 
 **Output:**
-<img width="493" height="314" alt="image" src="https://github.com/user-attachments/assets/65916c1d-5ff8-4488-9797-b2ea6ecf2ba1" />
+<img width="898" height="189" alt="image" src="https://github.com/user-attachments/assets/0d1fbedf-1e63-4737-9db7-6765d3f9095b" />
+
 
 
 **Question 7**
 ---
-Write a SQL query to Delete customers from 'customer' table where 'WORKING_AREA' is 'New York'.
+Write a SQL query to calculate the discounted price for products where the discount percentage is greater than 0, and order the results by discounted_price in ascending order. Return product_id, original_price, discount_percentage, and discounted_price.
 
-Sample table: Customer
+Sample table: Products
 
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
-|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
-| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
-| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
-| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
+product_id | original_price | discount_percentage 
+
+------------+----------------+--------------------- 
+
+101 | 50.00 | 0.10 
+
+102 | 75.00 | 0.00 
+
+103 | 100.00 | 0.20
 
 ```sql
-DELETE FROM customer
-WHERE WORKING_AREA = 'New York';
+SELECT 
+      product_id,
+      original_price,
+      discount_percentage,
+      original_price * ( 1 - discount_percentage) AS discounted_price
+FROM 
+    products
+WHERE 
+    discount_percentage > 0
+ORDER BY 
+    discounted_price ASC;
+      
 ```
 
 **Output:**
-<img width="1073" height="474" alt="image" src="https://github.com/user-attachments/assets/55191ef7-2e35-46b8-b220-ccd25a703e78" />
+<img width="791" height="199" alt="image" src="https://github.com/user-attachments/assets/1a7fc663-09fb-4539-bb79-7e237faba892" />
 
 
 **Question 8**
 ---
-Write a SQL query to Delete customers from 'customer' table where 'CUST_CITY' is not 'New York' and 'OUTSTANDING_AMT' is greater than 5000.
+Write a SQL query to Select all patients who was admitted in hospital for more than 3 days.
 
-Sample table: Customer
+Table: Patients
 
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
-|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
-| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
-| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
-| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
+name                  type
+--------------------  ----------
+patient_id            INT
+first_name            VARCHAR(50)
+last_name             VARCHAR(50)
+date_of_birth         DATE
+admission_date        DATE
+discharge_date        DATE
+doctor_id             INT
 ```sql
-DELETE FROM Customer
-WHERE CUST_CITY <> 'New York' AND OUTSTANDING_AMT > 5000;
+SELECT 
+    first_name,
+    last_name,
+    (discharge_date - admission_date) AS no_of_days
+FROM 
+    patients
+WHERE
+    (discharge_date - admission_date) > 3;
+    
 ```
 
 **Output:**
-<img width="1050" height="377" alt="image" src="https://github.com/user-attachments/assets/b1638976-dd35-49a5-b1e6-205b8290b9a5" />
+<img width="447" height="194" alt="image" src="https://github.com/user-attachments/assets/22023a44-654a-42b4-88c0-f82cf92422c7" />
 
+    
 
 **Question 9**
 ---
-Write a SQL query to Delete customers with following conditions
+Write a SQL query to find all employees who were hired on a weekend (Saturday or Sunday) from the emp table
 
-'CUST_COUNTRY' is not in a list of specified countries ('UK', 'USA', 'Canada')
-'GRADE' is greater than or equal to 3
-Sample table: Customer
+emp table
 
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
-|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
-| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
-| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
-| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
-
+cid         name        type        
+----------  ----------  ---------- 
+0           empno       INT         
+1           ename       VARCHAR(100)
+2           job         VARCHAR(50)
+3           mgr         INT        
+4           hiredate    DATE        
+5           sal         DECIMAL(10,2)  
+6           comm        DECIMAL(10,2)  
+7           deptno      INT         
 ```sql
-DELETE FROM Customer
-WHERE  CUST_COUNTRY NOT IN ('UK', 'USA','Canada')
-   AND GRADE >= 3;
+SELECT 
+    ename,
+    hiredate,
+    CAST(strftime('%w', hiredate) AS INTEGER) AS day_of_week
+FROM 
+    emp
+WHERE
+    strftime('%w', hiredate) IN ('0', '6');
 ```
 
 **Output:**
-<img width="1082" height="299" alt="image" src="https://github.com/user-attachments/assets/3cbd1856-817c-4925-9212-05eedaa5499c" />
+<img width="1054" height="182" alt="image" src="https://github.com/user-attachments/assets/3a7558c8-f704-4a7d-8a3c-52fca9e228e1" />
 
 
 **Question 10**
 ---
-Write a SQL query to Delete customers with 'GRADE' 3 and whose 'CUST_NAME' contains the substring 'BBB', and 'PAYMENT_AMT' is greater than 2000
+Write a SQL query to list the employee name those are starting with ‘S’ and with five characters.
 
-Sample table: Customer
+Table name: emp
 
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+  
-|CUST_CODE  | CUST_NAME   | CUST_CITY   | WORKING_AREA | CUST_COUNTRY | GRADE | OPENING_AMT | RECEIVE_AMT | PAYMENT_AMT |OUTSTANDING_AMT| PHONE_NO     | AGENT_CODE |
-+-----------+-------------+-------------+--------------+--------------+-------+-------------+-------------+-------------+---------------+--------------+------------+
-| C00013    | Holmes      | London      | London       | UK           |     2 |     6000.00 |     5000.00 |     7000.00 |       4000.00 | BBBBBBB      | A003       |
-| C00001    | Micheal     | New York    | New York     | USA          |     2 |     3000.00 |     5000.00 |     2000.00 |       6000.00 | CCCCCCC      | A008       |
-| C00020    | Albert      | New York    | New York     | USA          |     3 |     5000.00 |     7000.00 |     6000.00 |       6000.00 | BBBBSBB      | A008       |
-
+name        type
+----------  ----------
+empno       INT
+ename       VARCHAR(100)
+job         VARCHAR(50)
+mgr         INT
+hiredate    DATE
+sal         DECIMAL(10,2)
+comm        DECIMAL(10,2)
+deptno      INT
 ```sql
-DELETE FROM Customer
-WHERE GRADE = 3
-   AND CUST_NAME LIKE '%BBB%'
-   AND PAYMENT_AMT > 2000;
+SELECT ename
+FROM emp
+WHERE ename LIKE 's____';
 ```
 
 **Output:**
-<img width="1091" height="312" alt="image" src="https://github.com/user-attachments/assets/0dc9ad41-3fc2-46bf-9650-a676229b2fc6" />
+<img width="674" height="233" alt="image" src="https://github.com/user-attachments/assets/5ad19a21-7de6-4280-ad1e-6d99782b30d9" />
 
 
 ## RESULT
